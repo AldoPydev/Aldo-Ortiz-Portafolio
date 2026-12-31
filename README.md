@@ -17,7 +17,7 @@ Sitio web personal para presentar proyectos, ejercicios de programación y forma
 | Estructura | HTML5 semántico |
 | Estilos | CSS3 (variables, animaciones, diseño responsive) |
 | Interactividad | JavaScript vanilla (ES6+) |
-| Iconos | [Iconify — Solar Pack](https://icon-sets.iconify.design/solar/) · Bootstrap Icons |
+| Iconos | [Iconify — Solar Pack](https://icon-sets.iconify.design/solar/) 
 | Tipografía | Google Fonts — Poppins |
 | Galería | [Fancybox 6](https://fancyapps.com/fancybox/) |
 
