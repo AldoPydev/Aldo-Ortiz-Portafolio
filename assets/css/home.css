@@ -1,99 +1,163 @@
 /*=============== CONTENEDOR ===============*/
-.hero {
-  background-color: var(--body-color);
-  color: var(--tittle-color);
-  width: 80%;
-  margin: auto;
-  margin-top: 150px;
-  padding: 10px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-  gap: 20px;
-  border-radius: 1rem;
-  box-shadow:
-    rgba(50, 50, 93, 0.25) 0px 2px 5px -1px,
-    rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
-}
-
-/*=============== IMG ===============*/
-
-.img_hero {
+.home_container {
   display: flex;
-  justify-content: center;
-  align-items: center;
+  width: 90%;
+  margin: auto;
+  gap: 50px;
 }
 
-.img_hero img {
+.home_container .item_img {
   width: 50%;
-  position: relative;
-  bottom: 0;
 }
 
-/*=============== CONTENIDO ===============*/
-
-.content_hero {
-  padding: 2rem;
-  max-width: 800px;
+.home_container .item_img img {
+  width: 750px;
 }
 
-.titulo {
-  font-family: var(--body-font);
-  color: var(--first-color);
-  font-size: 3rem;
+.home_container .item_texto {
+  margin-top: 75px;
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
 }
 
-.descripcion {
-  margin: 4em 0;
+.home_container .item_texto .home_titulo .text_titulo {
+  font-size: 100px;
+  font-family: 'Oswald', sans-serif;
+  animation-delay: 0.5s;
 }
 
-/*=============== BOTON ===============*/
-
-.download-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background-color: var(--first-color);
-  color: var(--body-color);
-  border: none;
-  border-radius: 8px;
-  padding: 12px 20px;
+.home_container .item_texto .home_titulo .text_pie {
   font-size: 1rem;
+}
+
+.home_container .item_texto .home_descripcion {
+  animation-delay: 1s;
+}
+
+.home_container .item_texto .home_descripcion .mi_nombre {
+  font-family: 'Oswald', sans-serif;
+}
+
+.home_container .item_texto .home_button {
+  display: flex;
+  text-align: center;
+  gap: 15px;
+  justify-content: center;
+  animation-delay: 1.5s;
+}
+
+.home_container .item_texto .home_button .btn-accion {
+  width: 240px;
+  height: 56px;
+}
+
+.home_container .item_texto .home_button .btn-accion-icon {
+  font-size: var(--icon-size-2);
+}
+
+.home_container .item_texto .home_button .download-btn {
+  position: relative;
+  width: 240px;
+  height: 56px;
+  background: transparent;
+  border: 3px solid var(--color-secundario-claro);
+  color: var(--color-secundario-claro);
+  border-radius: var(--borde-radial-big);
+  font-size: 16px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  overflow: hidden;
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
-.download-btn:hover {
-  color: #fff;
-  background-color: #384fa8;
+.home_container .item_texto .home_button .download-btn:hover:not(.downloading):not(.completed) {
+  background-color: var(--color-secundario);
 }
 
-/*=============== MODO RESPONSIVE ===============*/
+.home_container .item_texto .home_button .download-btn:active:not(.downloading):not(.completed) {
+  transform: translateY(0);
+}
 
-/*Menor a X pixeles*/
+/* Barra de progreso de fondo */
+.home_container .item_texto .home_button .progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background-color: var(--color-secundario);
+  color: var(--color-blanco);
+  transition: width 0.1s linear;
+  z-index: 1;
+}
 
-@media (max-width: 1000px) {
-  .hero {
-    margin-top: 120px;
-    grid-template-columns: 1fr;
+/* Contenido por encima de la barra */
+.home_container .item_texto .home_button .btn-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 100%;
+}
+
+.home_container .item_texto .home_button .icon {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease;
+}
+
+/* Estado cuando termina la descarga */
+.home_container .item_texto .home_button .download-btn.completed {
+  background-color: #10b981;
+  box-shadow: 0 6px 15px rgba(16, 185, 129, 0.3);
+  border-color: #10b981;
+  cursor: default;
+}
+
+.home_container .item_texto .home_button .download-btn.completed .progress-bar {
+  background-color: #059669;
+  color: #10b981;
+}
+
+@media screen and (max-width: 1150px) {
+  .home_container {
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+    margin: auto;
+    margin-bottom: 50px;
+    gap: 0;
   }
-  .content_hero {
-    padding-top: 0;
-    text-align: center;
+
+  .home_container .item_img,
+  .home_container .item_texto {
+    width: 100%;
   }
 
-  .img_hero {
-    margin-top: 20px;
+  .home_container .item_img img {
+    margin: 30px auto;
+    width: 100%;
+    height: 90%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: var(--borde-radial-big);
+    display: block;
   }
 
-  .titulo {
-    font-family: var(--body-font);
-    color: var(--first-color);
-    font-size: 2rem;
+  .home_container .item_texto {
     margin-top: 0;
   }
 
-  .descripcion {
-    margin: 2em 0;
+  .home_container .item_texto .home_titulo {
+    text-align: center;
+  }
+
+  .home_container .item_texto .home_button {
+    flex-wrap: wrap;
+    width: 100%;
   }
 }

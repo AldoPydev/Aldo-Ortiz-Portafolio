@@ -1,96 +1,95 @@
 /*=============== CONTENEDOR ===============*/
-.proyect {
+
+.show-container {
+  margin: 30px auto;
+  width: 90%;
+  background: var(--section-bg);
+  padding: 10px;
+  border-radius: var(--borde-radial-big);
+}
+
+.show-header {
+  margin: auto;
+  width: 100%;
+  height: 350px;
+  border-radius: var(--borde-radial-big);
+}
+
+.info-back {
+  margin: 20px;
+  color: var(--color-negro);
+  display: flex;
+  font-size: var(--text-size);
+  padding: 7px;
+  align-items: center;
+  gap: 5px;
+}
+
+.show-body {
+  margin: 30px;
+}
+
+.show-info {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.info-plataforma,
+.info-fecha {
+  display: flex;
+  font-size: var(--text-size);
+  padding: 7px;
+  border: var(--borde-lineal);
+  border-radius: 50px;
+  align-items: center;
+  gap: 5px;
+}
+
+.info-descripcion,
+.info-proyecto {
+  display: flex;
+  font-size: var(--subtitulo-size);
+  font-weight: 500;
+  padding: 7px;
+  align-items: center;
+  gap: 5px;
+}
+
+.show-galeria {
+  display: grid;
+  grid-gap: 1.25rem;
+  grid-auto-rows: 14rem;
+  grid-auto-flow: dense;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+}
+
+.show-description,
+.show-content {
+  margin-top: 50px;
+}
+
+.show-content {
+  width: 100%;
+  border-radius: var(--borde-radial);
+  border: var(--borde-lineal);
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-  padding: 20px 9%;
-  color: var(--tittle-color);
-  text-align: center;
-  border-radius: 1rem;
-  padding-top: 120px;
-}
-
-.heading {
-  font-size: 40px;
-  margin-bottom: 20px;
-}
-
-.box-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
   gap: 20px;
 }
 
-/*=============== CARDS ===============*/
-
-.card-item .card-link {
-  display: block;
-  background-color: var(--body-color);
-  padding: 18px;
-  border-radius: 1rem;
-  text-decoration: none;
-  box-shadow:
-    rgba(50, 50, 93, 0.25) 0px 2px 5px -1px,
-    rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
-  transition: 0.2s ease;
-  border: 2px solid transparent;
-  transition: 0.2s ease;
-}
-.card-item .card-link:hover {
-  border-color: var(--first-color);
+.show-content .btn-primary {
+  width: 280px;
 }
 
-.card-item .card-link .card-image {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: 10px;
-}
-.card-item .card-link .badge {
-  color: var(--body-color);
-  background-color: var(--first-color);
-  padding: 8px 16px;
-  font-size: 0.95rem;
-  font-weight: 500;
-  margin: 16px 0 18px;
-  width: fit-content;
-  border-radius: 50px;
+.show-content .btn-primary .link-icon {
+  font-size: var(--icon-size-2);
 }
 
-.card-item .card-link .card-title {
-  font-size: 1.19rem;
-  color: var(--text-color);
-  font-weight: 600;
-}
-
-/*=============== BOTON ===============*/
-.card-item .card-link .card-button {
-  height: 35px;
-  width: 35px;
-  color: var(--first-color);
-  background-color: none;
-  border-radius: 50px;
-  margin: 30px 0 5px;
-  border: 2px solid var(--first-color);
-  cursor: pointer;
-  transition: 0.4s ease;
-}
-
-.card-item .card-link:hover .card-button {
-  background-color: var(--first-color);
-  color: var(--body-color);
-}
-
-/*=============== MODO RESPONSIVE ===============*/
-
-@media (max-width: 900px) {
-  .box-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (min-width: 1200px) {
-  .box-grid {
-    grid-template-columns: repeat(4, 1fr);
+/* ====== MENOR A 1150PX */
+@media screen and (max-width: 1150px) {
+  .show-info {
+    flex-direction: column;
   }
 }

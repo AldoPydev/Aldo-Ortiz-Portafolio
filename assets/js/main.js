@@ -1,86 +1,114 @@
-/*=============== SHOW SIDEBAR ===============*/
-document.addEventListener("DOMContentLoaded", () => {
-  const navMenu = document.getElementById("nav-menu");
-  const navToggle = document.getElementById("nav-toggle");
-  const enlaces = document.querySelectorAll(".nav__link");
-  const secciones = document.querySelectorAll("section");
+/*=============== NAV BAR SHOW MENU ===============*/
+const navMenu = document.getElementById('menu-nav'),
+      navToggle = document.getElementById('menu-toggle'),
+      navClose = document.getElementById('menu-close')
 
-  // 1. Lógica para Abrir / Cerrar con el botón Toggle
-  if (navToggle && navMenu) {
-    navToggle.addEventListener("click", () => {
-      console.log("Toggle clickeado"); // Debug
-      navMenu.classList.toggle("show-menu");
-      navToggle.classList.toggle("show-icon");
-    });
-  }
-
-  // 2. Función para mostrar secciones
-  function mostrarSeccion(id) {
-    secciones.forEach((sec) => sec.classList.remove("activo"));
-    const seleccionada = document.getElementById(id);
-    if (seleccionada) {
-      seleccionada.classList.add("activo");
-      window.location.hash = id;
-    }
-  }
-
-  // 3. Lógica para los enlaces (Navegar y CERRAR)
-  enlaces.forEach((enlace) => {
-    enlace.addEventListener("click", (e) => {
-      e.preventDefault();
-      const id = enlace.getAttribute("data-seccion");
-
-      console.log("Enlace clickeado, seccion:", id); // Debug
-
-      mostrarSeccion(id);
-
-      // Cierre forzado del menú al hacer clic
-      if (navMenu && navToggle) {
-        navMenu.classList.remove("show-menu");
-        navToggle.classList.remove("show-icon");
-        console.log("Clases removidas"); // Debug
-      }
-    });
-  });
-
-  // Manejo de hash inicial
-  const hash = window.location.hash.replace("#", "");
-  mostrarSeccion(hash || "home");
-});
-/*=============== DARK LIGHT THEME ===============*/
-const themeButton = document.getElementById("theme-button");
-const darkTheme = "dark-theme";
-const iconTheme = "ri-sun-fill";
-
-// Previously selected topic (if user selected)
-const selectedTheme = localStorage.getItem("selected-theme");
-const selectedIcon = localStorage.getItem("selected-icon");
-
-// We obtain the current theme that the interface has by validating the dark-theme class
-const getCurrentTheme = () =>
-  document.body.classList.contains(darkTheme) ? "dark" : "light";
-const getCurrentIcon = () =>
-  themeButton.classList.contains(iconTheme)
-    ? "ri-moon-clear-fill"
-    : "ri-sun-fill";
-
-// We validate if the user previously chose a topic
-if (selectedTheme) {
-  // If the validation is fulfilled, we ask what the issue was to know if we activated or deactivated the dark
-  document.body.classList[selectedTheme === "dark" ? "add" : "remove"](
-    darkTheme,
-  );
-  themeButton.classList[
-    selectedIcon === "ri-moon-clear-fill" ? "add" : "remove"
-  ](iconTheme);
+/* Menu show */
+if(navToggle){
+   navToggle.addEventListener('click', () =>{
+      navMenu.classList.add('visible-menu')
+   })
 }
 
-// Activate / deactivate the theme manually with the button
-themeButton.addEventListener("click", () => {
-  // Add or remove the dark / icon theme
-  document.body.classList.toggle(darkTheme);
-  themeButton.classList.toggle(iconTheme);
-  // We save the theme and the current icon that the user chose
-  localStorage.setItem("selected-theme", getCurrentTheme());
-  localStorage.setItem("selected-icon", getCurrentIcon());
+/* Menu hidden */
+if(navClose){
+   navClose.addEventListener('click', () =>{
+      navMenu.classList.remove('visible-menu')
+   })
+}
+/* INDICADOR ACTIVO NAV BAR */
+
+const menuLinks = document.querySelectorAll(".nav__link");
+
+const handleClick = (e) => {
+    menuLinks.forEach((link) => {
+        link.classList.remove("is-active");
+    });
+
+    e.currentTarget.classList.add("is-active");
+};
+
+menuLinks.forEach((link) => {
+    link.addEventListener("click", handleClick);
 });
+
+/*=============== BOTON DESCARGAR CV ===============*/
+const downloadBtn = document.getElementById('downloadBtn');
+const progressBar = document.getElementById('progressBar');
+const btnText = document.getElementById('btnText');
+const btnIcon = document.getElementById('btnIcon');
+
+const downloadIconSVG = `
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+  <polyline points="7 10 12 15 17 10"></polyline>
+  <line x1="12" y1="15" x2="12" y2="3"></line>
+`;
+
+const checkIconSVG = `
+  <polyline points="20 6 9 17 4 12"></polyline>
+`;
+
+if (downloadBtn) {
+  downloadBtn.addEventListener('click', () => {
+    if (downloadBtn.classList.contains('downloading') || downloadBtn.classList.contains('completed')) {
+      return;
+    }
+
+    downloadBtn.classList.add('downloading');
+    let progress = 0;
+
+    const interval = setInterval(() => {
+      progress += Math.floor(Math.random() * 6) + 2;
+
+      if (progress >= 100) {
+        progress = 100;
+        clearInterval(interval);
+        finishDownload();
+      }
+
+      if (progressBar) progressBar.style.width = `${progress}%`;
+      if (btnText) btnText.textContent = `Preparando... ${progress}%`;
+    }, 120);
+  });
+}
+
+function finishDownload() {
+  if (!downloadBtn) return;
+
+  downloadBtn.classList.remove('downloading');
+  downloadBtn.classList.add('completed');
+  if (btnText) btnText.textContent = '¡Descargado!';
+  if (btnIcon) btnIcon.innerHTML = checkIconSVG;
+
+  triggerFileDownload();
+
+  setTimeout(() => {
+    resetButton();
+  }, 3000);
+}
+
+function triggerFileDownload() {
+  if (!downloadBtn) return;
+
+  const fileUrl = downloadBtn.getAttribute('data-file');
+  const fileName = downloadBtn.getAttribute('data-filename');
+
+  if (!fileUrl) return;
+
+  const link = document.createElement('a');
+  link.href = fileUrl;
+  if (fileName) link.download = fileName;
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+function resetButton() {
+  if (!downloadBtn) return;
+
+  downloadBtn.classList.remove('completed');
+  if (progressBar) progressBar.style.width = '0%';
+  if (btnText) btnText.textContent = 'Descargar CV';
+  if (btnIcon) btnIcon.innerHTML = downloadIconSVG;
+}

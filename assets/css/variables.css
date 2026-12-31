@@ -1,0 +1,51 @@
+:root {
+    /* Typography */
+    --font-family: "Poppins", sans-serif;
+
+    --titulo-size: 1.75rem;
+    --subtitulo-size: 1.25rem;
+    --subtext-size: 0.875rem;
+    --enlaces-size: 1.25rem;
+    --text-size: 1rem;
+    --boton-size: 1.25rem;
+
+    /* Icons */
+    --icon-size-1: 1.5rem;
+    --icon-size-2: 1.25rem;
+    --icon-size-3: 1rem;
+    --icon-form: 2.5rem;
+
+
+    /* Colors */
+    --color-primario: #5F79E3;
+    --color-primario-oscuro: #006BBB;
+    --color-circulo: #c5e1ec;
+    --color-secundario: #FFE3B3;
+    --color-secundario-claro: #EBB35A;
+    --color-secundario-oscuro: #d6a352;
+    --color-blanco: #FFFFFF;
+    --color-negro: #000;
+    --color-semioscuro: #4a4a4a;
+    --inactivo-bg: #DEDEDE;
+    --inactivo-color: #C6C6C9;
+
+
+
+    /* Components */
+    --section-bg: #FFFFFF;
+    --input-color: #e5eaf1;
+
+    /* Figures */
+    --borde-radial: 7px;
+    --borde-radial-big: 38px;
+    --borde-lineal: solid 1px #DADEDF;
+    --borde-lineal-bg: solid 7px #c5e1ec;
+
+
+    /* Bottons */
+    --botton-warning-bg: #FF1414;
+    --botton-warning-bg-hover: #BD0F12;
+    --botton-bg-edit: #CFE2FF;
+    --botton-bg-delete: #F8D7Da;
+    --botton-bg-delete-hover: #D9BDBF;
+}

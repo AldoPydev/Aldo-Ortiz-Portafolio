@@ -1,0 +1,75 @@
+/* Animacion aparicion gradual de elementos */
+
+/*Elementos con la clase anim seran animados*/
+/*entrada gradual elementos por elemento
+cada uno debe tener un retraso mayor a otro en medida de segundos con
+
+animation-delay: 0.5s;
+*/
+
+.anim {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: moveup 0.5s linear forwards;
+}
+
+@keyframes moveup {
+    100% {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}
+
+/* Animacion cambio de pagina */
+@view-transition {
+    navigation: auto;
+}
+
+.main_container {
+    view-transition-name: contenido;
+}
+
+@keyframes sale {
+    to {
+        transform: translate(-100%);
+    }
+}
+
+@keyframes entra {
+    from {
+        transform: translate(100%);
+    }
+}
+
+::view-transition-group(contenido) {
+    animation-duration: 1s;
+}
+
+::view-transition-old(contenido) {
+    animation-name: sale;
+}
+
+::view-transition-new(contenido) {
+    animation-name: entra;
+    animation-name: moveup;
+}
+
+/* Animacion aparicion con scroll */
+.anim-scroll {
+    animation: moveup linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+    will-change: opacity, transform;
+}
+
+@keyframes moveup {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+}

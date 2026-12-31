@@ -1,0 +1,189 @@
+.prueba-contenedor {
+    width: 90%;
+    margin: auto;
+    padding: 20px;
+    display: flex;
+    gap: 20px;
+    background-color: var(--section-bg);
+}
+
+/* === Boton PRIMARIO */
+.btn-primary {
+    text-decoration: none;
+    width: 120px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 8px 16px;
+    border-radius: 50px;
+    border: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primario-oscuro);
+}
+
+/* === Boton PRIMARIO LIGHT */
+.btn-primary-light {
+    text-decoration: none;
+    width: 120px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: var(--botton-bg-edit);
+    color: var(--color-primario);
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 8px 16px;
+    border-radius: 50px;
+    border: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+}
+
+.btn-primary-light:hover {
+    background-color: var(--botton-bg-edit);
+}
+
+/* === Boton CANCELAR */
+.btn-white {
+    text-decoration: none;
+    width: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: var(--color-blanco);
+    color: var(--color-semioscuro);
+    border: 2px solid var(--inactivo-bg);
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 8px 16px;
+    border-radius: 50px;
+    transition: 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+}
+
+.btn-white:hover {
+    background-color: var(--color-blanco);
+    color: var(--color-primario);
+}
+
+/* === Boton ELIMINAR */
+.btn-warning {
+    text-decoration: none;
+    width: 120px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: var(--botton-bg-delete);
+    border: 2px solid var(--botton-warning-bg);
+    color: var(--botton-warning-bg);
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 8px 16px;
+    border-radius: 50px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+}
+
+.btn-warning:hover {
+    background-color: var(--botton-bg-delete-hover);
+}
+
+/* === Boton ENVIAR */
+.btn-send {
+    text-decoration: none;
+    border: none;
+    width: 100%;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: var(--color-primario);
+    color: var(--color-blanco);
+    font-weight: 500;
+    font-size: 1.25rem;
+    padding: 8px 16px;
+    border-radius: 50px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    cursor: pointer;
+}
+
+.btn-send:hover {
+    background-color: var(--color-primario-oscuro);
+}
+
+/* === Boton EDITAR */
+.link-edit {
+    background-color: var(--inactivo-bg);
+    color: var(--inactivo-color);
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.link-edit:hover {
+    background-color: var(--botton-bg-edit);
+    color: var(--color-primario);
+}
+
+/* === Boton ELIMINAR */
+.link-delete {
+    background-color: var(--inactivo-bg);
+    color: var(--inactivo-color);
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.link-delete:hover {
+    background-color: var(--botton-bg-delete);
+    color: var(--botton-warning-bg);
+}
+
+/* === Boton Volver */
+.btn-back {
+    text-decoration: none;
+    width: 130px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-color: var(--color-blanco);
+    border: 2px solid var(--inactivo-color);
+    color: var(--inactivo-color);
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 8px 16px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-back:hover {
+    border: 2px solid var(--color-primario-oscuro);
+    color: var(--color-primario);
+}
